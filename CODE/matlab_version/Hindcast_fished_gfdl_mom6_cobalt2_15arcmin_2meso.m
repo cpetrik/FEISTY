@@ -13,7 +13,7 @@ param.dfrateD = nan;
 param = make_parameters(param);
 
 %! Grid
-cpath='/Volumes/petrik-lab/Feisty/GCM_Data/MOM6-COBALTv2_reanalysis/';
+cpath='/project/Feisty/GCM_Data/MOM6-COBALTv2_reanalysis/';
 load([cpath 'Data_grid_gfdl-mom6-cobalt2_obsclim_deptho_15arcmin.mat'],'GRD');
 param.NX = length(GRD.Z);
 param.ID = 1:param.NX;
@@ -27,7 +27,7 @@ DAYS = 365;
 MNTH = [31,28,31,30,31,30,31,31,30,31,30,31];
 
 %! Create a directory for output
-opath = '/Volumes/petrik-lab/Feisty/NC/Matlab_new_size/';
+opath = '/project/Feisty/NC/Matlab_new_size/';
 [fname,sname,simname] = sub_fname_hindcast_gfdl_15arcmin_2meso(param,opath);
 
 %! Storage variables
