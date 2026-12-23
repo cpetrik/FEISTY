@@ -60,7 +60,9 @@ ncidLD = netcdf.create(file_lrg_d,'NETCDF4');
 
 %! Dims of netcdf file
 nt = 12*nYEARS;
-netcdf.setDefaultFormat('NC_FORMAT_64BIT');
+%netcdf.setDefaultFormat('NC_FORMAT_64BIT');
+netcdf.setDefaultFormat('NC_FORMAT_NETCDF4');
+
 
 %% ! Def vars of netcdf file
 ['Defining netcdfs, takes ~10 minutes ... ']
