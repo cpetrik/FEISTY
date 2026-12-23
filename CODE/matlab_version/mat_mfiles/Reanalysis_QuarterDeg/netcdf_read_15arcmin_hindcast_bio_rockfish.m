@@ -8,7 +8,7 @@ cfile = 'Dc_enc70-b200_m4-b175-k086_c20-b250_D075_J100_A050_Sm025_nmort1_BE08_no
 
 fpath=['/project/Feisty/NC/Matlab_new_size/' cfile '/QuarterDeg/'];
 
-mod = 'Hindcast_All_fish03_v2_';
+mod = 'Hindcast_All_fish03_';
 
 %% SP
 ncid = netcdf.open([fpath mod 'sml_p.nc'],'NC_NOWRITE');

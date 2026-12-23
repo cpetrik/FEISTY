@@ -27,7 +27,9 @@ if (~isdir(ppath))
     mkdir(ppath)
 end
 %load([fpath 'Means_bio_prod_fish_Climatol_' harv '_' cfile '.mat']);
-load([fpath 'Means_Climatol_' harv '_' cfile '.mat']);
+load([fpath 'Means_Climatol_' harv '_' cfile '.mat'],...
+    'sf_mprod','sp_mprod','sd_mprod','mf_mprod','mp_mprod','md_mprod',...
+    'lp_mprod','ld_mprod');
 
 
 %% Zoop and det and npp
@@ -159,7 +161,7 @@ subplot('Position',[0 0.53 0.5 0.5])
 axesm ('Robinson','MapLatLimit',latlim,'MapLonLimit',lonlim,'frame','on',...
     'Grid','off','FLineWidth',1,'origin',[0 -100 0])
 surfm(geolat_t,geolon_t,log10(TEeff_LTL))
-colormap('jet')
+cmocean('matter')
 h=patchm(coastlat+0.5,coastlon+0.5,'w','FaceColor',[0.75 0.75 0.75]);
 caxis([-2 -0.5]);
 colorbar('Position',[0.025 0.555 0.45 0.05],'orientation','horizontal')                   
@@ -172,7 +174,7 @@ subplot('Position',[0.5 0.53 0.5 0.5])
 axesm ('Robinson','MapLatLimit',latlim,'MapLonLimit',lonlim,'frame','on',...
     'Grid','off','FLineWidth',1,'origin',[0 -100 0])
 surfm(geolat_t,geolon_t,log10(TEeff_HTL))
-colormap('jet')
+cmocean('matter')
 h=patchm(coastlat+0.5,coastlon+0.5,'w','FaceColor',[0.75 0.75 0.75]);
 caxis([-3.5 -1]);
 colorbar('Position',[0.525 0.555 0.45 0.05],'orientation','horizontal')                   
@@ -185,7 +187,7 @@ subplot('Position',[0.25 0.025 0.5 0.5])
 axesm ('Robinson','MapLatLimit',latlim,'MapLonLimit',lonlim,'frame','on',...
     'Grid','off','FLineWidth',1,'origin',[0 -100 0])
 surfm(geolat_t,geolon_t,log10(TEeff_ATL))
-colormap('jet')
+cmocean('matter')
 h=patchm(coastlat+0.5,coastlon+0.5,'w','FaceColor',[0.75 0.75 0.75]);
 caxis([-5.5 -1.5]);
 colorbar('Position',[0.275 0.05 0.45 0.05],'orientation','horizontal')                   
@@ -203,7 +205,7 @@ subplot('Position',[0 0.53 0.5 0.5])
 axesm ('Robinson','MapLatLimit',latlim,'MapLonLimit',lonlim,'frame','on',...
     'Grid','off','FLineWidth',1,'origin',[0 -100 0])
 surfm(geolat_t,geolon_t,(TELTL))
-colormap('jet')
+cmocean('matter')
 h=patchm(coastlat+0.5,coastlon+0.5,'w','FaceColor',[0.75 0.75 0.75]);
 caxis([0.05 0.25]);
 colorbar('Position',[0.025 0.555 0.45 0.05],'orientation','horizontal')                   
@@ -215,7 +217,7 @@ subplot('Position',[0.25 0.025 0.5 0.5])
 axesm ('Robinson','MapLatLimit',latlim,'MapLonLimit',lonlim,'frame','on',...
     'Grid','off','FLineWidth',1,'origin',[0 -100 0])
 surfm(geolat_t,geolon_t,TEATL)
-colormap('jet')
+cmocean('matter')
 h=patchm(coastlat+0.5,coastlon+0.5,'w','FaceColor',[0.75 0.75 0.75]);
 caxis([0.05 0.3]);
 colorbar('Position',[0.275 0.05 0.45 0.05],'orientation','horizontal')                   
@@ -227,7 +229,7 @@ subplot('Position',[0.5 0.53 0.5 0.5])
 axesm ('Robinson','MapLatLimit',latlim,'MapLonLimit',lonlim,'frame','on',...
     'Grid','off','FLineWidth',1,'origin',[0 -100 0])
 surfm(geolat_t,geolon_t,TEHTL)
-colormap('jet')
+cmocean('matter')
 h=patchm(coastlat+0.5,coastlon+0.5,'w','FaceColor',[0.75 0.75 0.75]);
 caxis([0.05 0.4]);
 colorbar('Position',[0.525 0.555 0.45 0.05],'orientation','horizontal')                   
@@ -236,4 +238,100 @@ title('B. TE HTL')
 %stamp([harv '_' cfile])
 print('-dpng',[ppath 'fishmip_Climatol_' harv '_global_DTEs_subplot.png'])
 
+
+
+%% netcdf write
+% nans to a negative number
+TEeff_ATL(isnan(TEeff_ATL)) = 1.0e-20;
+TEeff_HTL(isnan(TEeff_HTL)) = 1.0e-20;
+
+%% Setup netcdf path to store to
+fname1 = 'feisty_esm2.6_climatology_';
+fname3 = '.nc';
+
+file_atl = [fpath fname1 'TEeff_ATL' fname3];
+file_htl = [fpath fname1 'TEeff_HTL' fname3];
+
+%%
+
+%Use Netcdf4 classic
+cmode = netcdf.getConstant('NETCDF4');
+cmode = bitor(cmode,netcdf.getConstant('CLASSIC_MODEL'));
+
+%% ATL 
+ncidFB = netcdf.create(file_atl,cmode);
+
+lon_dim = netcdf.defDim(ncidFB,'nlon',nj);
+lat_dim = netcdf.defDim(ncidFB,'nlat',ni);
+
+vidlon = netcdf.defVar(ncidFB,'lon','NC_DOUBLE',[lat_dim,lon_dim]);
+netcdf.putAtt(ncidFB,vidlon,'long_name','longitude');
+netcdf.putAtt(ncidFB,vidlon,'standard_name','longitude');
+netcdf.putAtt(ncidFB,vidlon,'axis','X');
+
+vidlat = netcdf.defVar(ncidFB,'lat','NC_DOUBLE',[lat_dim,lon_dim]);
+netcdf.putAtt(ncidFB,vidlat,'long_name','latitude');
+netcdf.putAtt(ncidFB,vidlat,'standard_name','latitude');
+netcdf.putAtt(ncidFB,vidlat,'axis','Y');
+
+vidbioFB = netcdf.defVar(ncidFB,'TEeff_ATL','NC_FLOAT',[lat_dim,lon_dim]);
+netcdf.putAtt(ncidFB,vidbioFB,'long_name','Effective TE All trophic levels');
+netcdf.putAtt(ncidFB,vidbioFB,'units','--' );
+netcdf.defVarFill(ncidFB,vidbioFB,false,1.00e-20);
+netcdf.putAtt(ncidFB,vidbioFB,'missing value',1.00e-20);
+
+varid = netcdf.getConstant('GLOBAL');
+netcdf.putAtt(ncidFB,varid,'creation_date',datestr(now));
+netcdf.putAtt(ncidFB,varid,'_FillValue',1.00e-20);
+netcdf.putAtt(ncidFB,varid,'contact','C. Petrik <cpetrik@ucsd.edu>');
+netcdf.putAtt(ncidFB,varid,'institution','UCSD');
+
+netcdf.endDef(ncidFB);
+
+%tfb = single(tfb);
+netcdf.putVar(ncidFB,vidlat,lat);
+netcdf.putVar(ncidFB,vidlon,lon);
+netcdf.putVar(ncidFB,vidbioFB,TEeff_ATL);
+
+netcdf.close(ncidFB);
+
+%%
+ncdisp(file_atl)
+
+%% HTL
+ncidPB = netcdf.create(file_htl,cmode);
+
+lon_dim = netcdf.defDim(ncidPB,'nlon',nj);
+lat_dim = netcdf.defDim(ncidPB,'nlat',ni);
+
+vidlon = netcdf.defVar(ncidPB,'lon','NC_DOUBLE',[lat_dim,lon_dim]);
+netcdf.putAtt(ncidPB,vidlon,'long_name','longitude');
+netcdf.putAtt(ncidPB,vidlon,'standard_name','longitude');
+netcdf.putAtt(ncidPB,vidlon,'axis','X');
+
+vidlat = netcdf.defVar(ncidPB,'lat','NC_DOUBLE',[lat_dim,lon_dim]);
+netcdf.putAtt(ncidPB,vidlat,'long_name','latitude');
+netcdf.putAtt(ncidPB,vidlat,'standard_name','latitude');
+netcdf.putAtt(ncidPB,vidlat,'axis','Y');
+
+vidbioPB = netcdf.defVar(ncidPB,'TEeff_HTL','NC_FLOAT',[lat_dim,lon_dim]);
+netcdf.putAtt(ncidPB,vidbioPB,'long_name','Effective TE High trophic levels');
+netcdf.putAtt(ncidPB,vidbioPB,'units','--' );
+netcdf.defVarFill(ncidPB,vidbioPB,false,1.00e-20);
+netcdf.putAtt(ncidPB,vidbioPB,'missing value',1.00e-20);
+
+varid = netcdf.getConstant('GLOBAL');
+netcdf.putAtt(ncidPB,varid,'creation_date',datestr(now));
+netcdf.putAtt(ncidPB,varid,'_FillValue',1.00e-20);
+netcdf.putAtt(ncidPB,varid,'contact','C. Petrik <cpetrik@ucsd.edu>');
+netcdf.putAtt(ncidPB,varid,'institution','UCSD');
+
+netcdf.endDef(ncidPB);
+
+%tpb = single(tpb);
+netcdf.putVar(ncidPB,vidlat,lat);
+netcdf.putVar(ncidPB,vidlon,lon);
+netcdf.putVar(ncidPB,vidbioPB,TEeff_HTL);
+
+netcdf.close(ncidPB);
 
