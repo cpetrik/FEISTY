@@ -1,8 +1,12 @@
 % Compare diff Cmax, metab, A, ingest eqs
 
-clear all
+clear 
 close all
 
+%%
+ppath = '/Users/cpetrik/Petrik Lab Group Dropbox/Colleen Petrik/Princeton/FEISTY/CODE/Figs/Matlab_New_sizes/bio_rates/';
+
+%%
 prey=0:0.005:0.3;
 temp=15;
 
@@ -64,7 +68,44 @@ xlabel('log10 weight (gWW)')
 ylabel('log10 ingestion/respiration (gWW gWW^-^1 d^-^1)')
 title('FEISTY')
 ylim([-3 0])
-print('-dpng','Cmax_vs_met_mass_feisty.png')
+print('-dpng',[ppath 'Cmax_vs_met_mass_feisty.png'])
+
+%% Scope for growth 
+
+figure(4)
+subplot(2,2,1)
+plot(log10(m),log10(cmax),'.-','color',[0 0.5 0.75],'MarkerSize',15,'LineWidth',2); hold on;
+plot(log10(m),log10(met),'-.','color',[0 0.5 0.75],'MarkerSize',15,'LineWidth',2); hold on;
+legend('Cmax','Met')
+xlabel('log_1_0 weight (gWW)')
+ylabel('log_1_0 rate (gWW gWW^-^1 d^-^1)')
+title('Energy Supply vs. Demand')
+ylim([-3 0])
+
+subplot(2,2,3)
+plot(log10(m),(cmax),'.-','color',[0 0.5 0.75],'MarkerSize',15,'LineWidth',2); hold on;
+plot(log10(m),(met),'-.','color',[0 0.5 0.75],'MarkerSize',15,'LineWidth',2); hold on;
+legend('Cmax','Met')
+xlabel('log_1_0 weight (gWW)')
+ylabel('rate (gWW gWW^-^1 d^-^1)')
+title('Energy Supply vs. Demand')
+%ylim([-3 0])
+
+subplot(2,2,2)
+plot(log10(m),log10(cmax-met),'.-','color',[0 0.5 0.75],'MarkerSize',15,'LineWidth',2); hold on;
+xlabel('log_1_0 weight (gWW)')
+ylabel('log_1_0 Cmax - Met (gWW gWW^-^1 d^-^1)')
+title('Scope for growth')
+ylim([-3 0])
+
+subplot(2,2,4)
+plot(log10(m),(cmax-met),'.-','color',[0 0.5 0.75],'MarkerSize',15,'LineWidth',2); hold on;
+xlabel('log_1_0 weight (gWW)')
+ylabel('Cmax - Met (gWW gWW^-^1 d^-^1)')
+title('Scope for growth')
+%ylim([-3 0])
+
+print('-dpng',[ppath 'Scope_for_growth_mass_feisty.png'])
 
 %% TEMP-DEP
 mass=[M_s; M_m; M_l];
@@ -115,7 +156,7 @@ for s=1:3
     end
     
 end
-print(f9,'-dpng','Cmax_met_temp_FEISTY.png')
+print(f9,'-dpng',[ppath 'Cmax_met_temp_FEISTY.png'])
 
 %%
 figure(2)
@@ -127,4 +168,5 @@ xlabel('log10 weight (gWW)')
 % ylabel('log10 ingestion/respiration (gWW gWW^-^1 d^-^1)')
 % title('FEISTY')
 ylim([-3 0])
-print(f2,'-dpng','Cmax_met_mass_temp_FEISTY.png')
+print(f2,'-dpng',[ppath 'Cmax_met_mass_temp_FEISTY.png'])
+

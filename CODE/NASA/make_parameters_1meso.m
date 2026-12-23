@@ -55,7 +55,7 @@ function param = make_parameters_1meso(param)
 
     %%%! Transfer efficiency of detritus to benthic prey
     param.bent_eff = 0.075;   % 0.075 orig; 0.1
-    param.CC = 0.0;
+    param.CC = 80.0; %0 if none
 
     %%%! Reproductive efficiency
     param.rfrac = 0.01;
@@ -86,7 +86,7 @@ function param = make_parameters_1meso(param)
     %large detritivore eats detritus, medium forage fish, medium piscivore, medium detrivore
 
     param.D = 0.75;   %Demersal feeding in pelagic reduction
-    param.A = 0.5;   %Adult predation reduction %*****
+    param.A = 0.5;    %Adult predation reduction %*****
 
     param.MF_phi_MZ = 1.0;
     param.MF_phi_S  = 1.0;
