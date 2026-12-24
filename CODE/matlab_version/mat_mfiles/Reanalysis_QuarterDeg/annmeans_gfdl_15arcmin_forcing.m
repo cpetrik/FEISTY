@@ -16,7 +16,7 @@ load([cpath 'Data_grid_gfdl-mom6-cobalt2_obsclim_deptho_15arcmin.mat'],'GRD');
 
 %% Zoop and det and npp
 load([rpath 'gfdl-mom6-cobalt2_obsclim_expc-bot_15arcmin_global_monthly_1961_2010.mat'])
-load([cpath '19590101-20101231.ocean_cobalt_tracers_int100_FishMIP_remapped.mat'])
+load([cpath '19610101-20101231.ocean_cobalt_tracers_int100_FishMIP_remapped.mat'])
 load([cpath '19590101-20101231.ocean_cobalt_fluxes_int_FishMIP_CP_remapped.mat'])
 
 %'19590101-20101231.ocean_cobalt_fluxes_int %units = 'molN/m2/s'
